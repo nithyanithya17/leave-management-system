@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Sora', sans-serif;
+  color: #1f1f1f;
+  background: #f8f3e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 16%, rgba(198, 86, 43, 0.16), transparent 32%),
+    radial-gradient(circle at 84% 12%, rgba(23, 59, 58, 0.16), transparent 34%),
+    radial-gradient(circle at 55% 88%, rgba(230, 168, 52, 0.18), transparent 38%),
+    #f8f3e8;
+}
+
+h1,
+h2,
+h3,
+button {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+section,
+nav,
+header {
+  animation: rise 460ms ease both;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-white/50 bg-white/80 shadow-glow backdrop-blur-xl transition duration-300;
+  }
+
+  .glass-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 70px -30px rgba(23, 59, 58, 0.58);
+  }
+
+  .interactive-input {
+    @apply w-full rounded-xl border border-brand-pine/20 bg-white px-3 py-2 text-brand-ink outline-none transition duration-200;
+  }
+
+  .interactive-input:hover {
+    @apply border-brand-rust/40;
+  }
+
+  .interactive-input:focus {
+    @apply border-brand-rust ring-2 ring-brand-amber/50;
+  }
+
+  .interactive-button {
+    @apply rounded-xl px-4 py-2 font-semibold text-white shadow transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .table-row-hover {
+    @apply transition duration-200 hover:bg-brand-amber/10;
+  }
+
+  .status-pill {
+    @apply rounded-full px-2.5 py-1 text-xs font-semibold capitalize shadow-sm;
+  }
+}
+
+.floating-bg {
+  animation: drift 7s ease-in-out infinite;
+}
+
+.loading-shine {
+  background-image: linear-gradient(90deg, rgba(23, 59, 58, 0.08), rgba(230, 168, 52, 0.45), rgba(23, 59, 58, 0.08));
+  background-size: 220% 100%;
+  animation: shine 1.2s linear infinite;
+}
